@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Moved to `genesis-suite`.** Keep your current installation. For updates and new issues, use the maintained project. This repository preserves the previous version and its history.
+>
+> **[Open genesis-suite](../../../../genesis-suite/tree/codex/initial-release/modules/genesis-task-ledger)** · [Download this component only](../../../../genesis-suite/releases/download/standalone-2026.12/genesis-task-ledger.zip)
+
 ![Task Ledger](docs/cover-v2.svg)
 
 # genesis-task-ledger
@@ -51,8 +56,7 @@ The diagram shows evidence moving through the ledger. The arrows describe the ch
 ## Quickstart
 
 ```sh
-git clone https://github.com/Wassimyounes01/genesis-task-ledger.git
-cd genesis-task-ledger
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -110,8 +114,8 @@ The test suite exercises fresh acceptance and reload, duplicate credit, stale an
 
 ## Related components
 
-- [genesis-plan-graph](https://github.com/Wassimyounes01/genesis-plan-graph) validates dependencies and selects a capacity-bounded ready wave.
-- [genesis-task-adaptation](https://github.com/Wassimyounes01/genesis-task-adaptation) records feedback and durable recheck requirements.
-- [genesis-context-graph](https://github.com/Wassimyounes01/genesis-context-graph) matches current, source-backed context cards.
-- [genesis-worker-router](https://github.com/Wassimyounes01/genesis-worker-router) routes injected providers under deadlines and caps.
-- [genesis-suite](https://github.com/Wassimyounes01/genesis-suite) integrates the public modules.
+- **genesis-plan-graph** validates dependencies and selects a capacity-bounded ready wave.
+- **genesis-task-adaptation** records feedback and durable recheck requirements.
+- **genesis-context-graph** matches current, source-backed context cards.
+- **genesis-worker-router** routes injected providers under deadlines and caps.
+- **genesis-suite** integrates the public modules.
