@@ -4,11 +4,30 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 
-`genesis-task-ledger` turns a preregistered task into a durable acceptance record. It binds every criterion to a passing check, verifies each artifact against its current SHA256, and requires a distinct configured reviewer to accept the exact check and artifact digests before the outcome is accepted. A task can earn one deduplicated credit; later receipts remain evidence without minting another credit.
+Keep a durable answer to **which version passed, who reviewed it and what was checked**. Recording the same successful task twice still counts as one completed task.
 
 **Immutable task contracts.** **Current artifact evidence.** **Durable reviewed outcomes.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## Is this the same file the reviewer approved?
+
+The demo requires `result.json` to contain valid JSON. It supplies a passing check and a separate review for that exact file. If someone edits the file later, evaluating the task again flags the old evidence as stale.
+
+- **Approve a handoff** — Write down each requirement first. Match every one to a passing check and a review of the same files before accepting delivery.
+- **Count finished work** — Keep results from repeated runs while giving a task credit only once. Retries no longer inflate the completion count.
+
+> [!TIP]
+> Run `node examples/demo.cjs` and find `accepted` and `credited` in the output. The [tests](test/ledger.test.cjs) show what happens after a replay or a file change.
+
+The demo supplies sample test and reviewer records. A real workflow needs trustworthy checks and a reviewer independent of the worker.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-task-ledger` turns a preregistered task into a durable acceptance record. It binds every criterion to a passing check, verifies each artifact against its current SHA256, and requires a distinct configured reviewer to accept the exact check and artifact digests before the outcome is accepted. A task can earn one deduplicated credit; later receipts remain evidence without minting another credit.
+
+</details>
 
 ## Use cases
 
